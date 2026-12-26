@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cat1koLauncher — скачать лаунчер Minecraft Java Edition</title>
+<meta name="description" content="Cat1koLauncher: версии Minecraft, моды из Modrinth, сборки, скины и настройки в одном окне. Для Windows.">
+<link rel="icon" href="img/logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Rubik:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--night:#0b1330;--panel:#16224a;--line:#05081a;--text:#eef2ff;--muted:#a9b4d6;--grass:#43d65b;--gold:#ffd23f;--px:"Pixelify Sans",monospace}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--night);color:var(--text);font:400 17px/1.6 Rubik,system-ui,sans-serif}
+.wrap{max-width:1040px;margin-inline:auto;padding-inline:20px}
+h1,h2,h3,.btn,.tabs button,.logo{font-family:var(--px);line-height:1.2}
+a{color:var(--grass)}
+header{display:flex;align-items:center;gap:12px;padding-top:20px;padding-bottom:20px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-size:22px;margin-right:auto}
+.logo img{width:36px;image-rendering:pixelated}
+header nav{display:flex;gap:20px}
+header nav a{color:var(--muted);text-decoration:none}
+header nav a:hover{color:#fff}
+.hero{text-align:center;padding-top:48px}
+h1{font-size:clamp(40px,8vw,76px);color:var(--grass);text-shadow:5px 5px 0 #0b3d14}
+.hero p{max-width:560px;margin:18px auto 30px;color:var(--muted);font-size:19px}
+.btn{display:inline-block;padding:15px 30px;font-size:22px;font-weight:700;text-decoration:none;color:#fff;background:#32a846;border:3px solid var(--line);box-shadow:inset 3px 3px 0 #6fea80,inset -3px -3px 0 #1d6e2b,0 6px 0 var(--line);text-shadow:2px 2px 0 #14501e}
+.btn:hover{background:#3bbd51}
+.btn:active{transform:translateY(5px);box-shadow:inset 3px 3px 0 #6fea80,inset -3px -3px 0 #1d6e2b,0 1px 0 var(--line)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.alt{display:block;margin-top:20px;font-size:15px;color:var(--muted)}
+.tabs{display:flex;justify-content:center;gap:8px;margin:56px 0 14px;flex-wrap:wrap}
+.tabs button{font-size:17px;color:var(--text);background:var(--panel);border:3px solid var(--line);padding:8px 18px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--grass);color:#06210b}
+figure img{display:block;width:100%;height:auto;border:4px solid var(--line);box-shadow:0 0 0 2px #3a4a86,0 24px 60px #0008}
+figcaption{text-align:center;color:var(--muted);margin-top:14px}
+.grass{height:24px;margin-top:80px;background:linear-gradient(var(--grass) 0 8px,transparent 8px),repeating-linear-gradient(90deg,var(--grass) 0 12px,#2b8a3a 12px 24px,#6b4a32 24px 36px,#2b8a3a 36px 48px);border-bottom:4px solid #4a3020}
+section.wrap{padding-top:64px}
+h2{font-size:34px;color:var(--gold);margin-bottom:28px;text-shadow:3px 3px 0 var(--line)}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:30px 48px}
+.features h3{font-size:21px;margin-bottom:6px}
+.features h3::before{content:"";display:inline-block;width:10px;height:10px;background:var(--grass);margin-right:10px;vertical-align:2px}
+.features p{color:var(--muted)}
+ol{padding-left:22px;max-width:640px}
+li{margin-bottom:10px}
+details{border-bottom:2px solid #263566;padding:14px 0;max-width:720px}
+summary{cursor:pointer;font-weight:500}
+details p{margin-top:8px;color:var(--muted)}
+.end{text-align:center;padding-top:80px}
+.end h2{color:var(--text)}
+footer.wrap{text-align:center;color:var(--muted);font-size:13px;padding-top:56px;padding-bottom:30px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+body{background:linear-gradient(#070c22,#101b45 45%,#0b1330) fixed var(--night)}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.sky{position:absolute;inset:0 0 auto;height:620px;overflow:hidden;pointer-events:none;z-index:-1}
+.sky i{position:absolute;width:3px;height:3px;background:#fff;animation:twinkle 3s ease-in-out infinite}
+.sky b{position:absolute;top:110px;right:11%;width:56px;height:56px;background:#f4efc8;box-shadow:inset -12px -12px 0 #d9d2a2,0 0 50px #f4efc866}
+@keyframes twinkle{50%{opacity:.15}}
+.hero h1{animation:drop .9s cubic-bezier(.3,1.6,.5,1) both,glow 3.5s 1s ease-in-out infinite}
+@keyframes drop{from{opacity:0;transform:translateY(-60px)}}
+@keyframes glow{50%{text-shadow:5px 5px 0 #0b3d14,0 0 34px #43d65baa}}
+.hero p,.hero .btn,.hero .alt,.tabs{animation:rise .7s .35s ease-out both}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+.logo img{animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px) rotate(-6deg)}}
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;top:0;bottom:0;width:40px;left:-60px;background:#fff5;transform:skewX(-20deg);animation:shine 3.2s infinite}
+@keyframes shine{55%,100%{left:120%}}
+figure{animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+figure img{border:6px solid transparent;border-image:repeating-linear-gradient(45deg,#d8303d 0 10px,#fff 10px 20px) 6}
+figure img.swap{animation:swap .45s ease-out}
+@keyframes swap{from{opacity:0;transform:scale(.96)}}
+.tabs button{transition:transform .2s,background .2s}
+.tabs button:hover{transform:translateY(-4px)}
+.features>div{padding:18px;border:3px solid #26386e;background:#16224acc;transition:opacity .6s,transform .5s cubic-bezier(.3,1.5,.5,1),border-color .2s}
+.features>div:hover{transform:translateY(-8px);border-color:var(--grass)}
+.features>div.wait{opacity:0;transform:translateY(40px)}
+.features{gap:20px}
+.features h3::before{animation:twinkle 2s infinite}
+details[open] p{animation:rise .35s ease-out}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#snow{display:none}}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div class="sky" aria-hidden="true"><b></b></div>
+<header class="wrap">
+  <a class="logo" href="#" style="color:inherit;text-decoration:none"><img src="img/logo.png" alt="">Cat1koLauncher</a>
+  <nav><a href="#features">Функции</a><a href="#install">Установка</a><a href="#faq">Вопросы</a></nav>
+</header>
+
+<main>
+<div class="wrap hero">
+  <h1>Cat1koLauncher</h1>
+  <p>Лаунчер Minecraft Java Edition: версии, моды, сборки и скины в одном окне. Твой мир — твои правила.</p>
+  <a class="btn" href="https://github.com/Cat1ko/Cat1koLauncher/releases/latest/download/Cat1koLauncher-Setup.exe">Скачать для Windows</a>
+  <span class="alt">Не хотите устанавливать? <a href="https://github.com/Cat1ko/Cat1koLauncher/releases/latest/download/Cat1koLauncher.exe">Скачайте портативную версию</a></span>
+
+  <div class="tabs">
+    <button aria-pressed="true" data-img="home" data-text="Главная: выбираете версию и нажимаете «Играть». Рядом новости и список обновлений.">Главная</button>
+    <button aria-pressed="false" data-img="versions" data-text="Версии: релизы и снапшоты с поиском, установка одной кнопкой.">Версии</button>
+    <button aria-pressed="false" data-img="mods" data-text="Моды: каталог Modrinth прямо в лаунчере.">Моды</button>
+  </div>
+  <figure>
+    <img id="shot" src="img/home.webp" width="1113" height="699" alt="Главная: выбираете версию и нажимаете «Играть»">
+    <figcaption id="cap">Главная: выбираете версию и нажимаете «Играть». Рядом новости и список обновлений.</figcaption>
+  </figure>
+</div>
+<div class="grass"></div>
+
+<section class="wrap" id="features">
+  <h2>Что умеет лаунчер</h2>
+  <div class="features">
+    <div><h3>Версии Minecraft</h3><p>Релизы и снапшоты, поиск по номеру, фильтр установленных. Ненужную версию можно удалить.</p></div>
+    <div><h3>Моды и загрузчики</h3><p>Forge, OptiFine и другие загрузчики. Моды из каталога Modrinth ставятся одной кнопкой, их можно отключать и удалять.</p></div>
+    <div><h3>Сборки</h3><p>Отдельные наборы модов под разные миры и серверы, чтобы они не мешали друг другу.</p></div>
+    <div><h3>Аккаунты</h3><p>Вход через Microsoft или офлайн-режим. Между аккаунтами можно переключаться в боковом меню.</p></div>
+    <div><h3>Скины и профиль</h3><p>Свой скин, аватар и оформление профиля.</p></div>
+    <div><h3>Настройки игры</h3><p>Сколько памяти выделить, какую Java использовать и где хранить игру.</p></div>
+    <div><h3>Обновления сами</h3><p>Когда выходит новая версия лаунчера, появляется окно: обновить сейчас или позже. Его можно отключить.</p></div>
+    <div><h3>Помощь под рукой</h3><p>Консоль с логом игры, раздел техподдержки и быстрый доступ к папке игры.</p></div>
+    <div><h3>Удобный интерфейс</h3><p>Пиксельный дизайн, боковое меню сворачивается до значков, есть английский язык.</p></div>
+  </div>
+</section>
+
+<section class="wrap" id="install">
+  <h2>Как начать играть</h2>
+  <ol>
+    <li>Скачайте установщик и запустите его.</li>
+    <li>Добавьте аккаунт: Microsoft или офлайн.</li>
+    <li>Выберите версию игры и нажмите «Играть». Нужные файлы скачаются сами.</li>
+  </ol>
+</section>
+
+<section class="wrap" id="faq">
+  <h2>Вопросы</h2>
+  <details><summary>Windows пишет «Система Windows защитила ваш компьютер»</summary><p>Так бывает с новыми программами без платной цифровой подписи. Если вы скачали файл с этой страницы, нажмите «Подробнее», затем «Выполнить в любом случае».</p></details>
+  <details><summary>Это бесплатно?</summary><p>Сам лаунчер бесплатный. Для игры на лицензионных серверах нужна купленная Minecraft Java Edition и вход через Microsoft.</p></details>
+  <details><summary>Есть ли версия для телефона, macOS или Linux?</summary><p>Пока только для Windows.</p></details>
+</section>
+
+<div class="wrap end">
+  <h2>Готовы играть?</h2>
+  <a class="btn" href="https://github.com/Cat1ko/Cat1koLauncher/releases/latest/download/Cat1koLauncher-Setup.exe">Скачать для Windows</a>
+  <span class="alt"><a href="https://github.com/Cat1ko/Cat1koLauncher/releases">Все версии лаунчера</a></span>
+</div>
+</main>
+<footer class="wrap">Cat1koLauncher не является официальным продуктом Minecraft и не связан с Mojang или Microsoft.</footer>
+<script>
+const shot=document.getElementById('shot'),cap=document.getElementById('cap'),tabs=[...document.querySelectorAll('.tabs button')];
+tabs.forEach(b=>b.onclick=()=>{tabs.forEach(t=>t.setAttribute('aria-pressed',t===b));shot.src=`img/${b.dataset.img}.webp`;shot.alt=cap.textContent=b.dataset.text;shot.classList.remove('swap');void shot.offsetWidth;shot.classList.add('swap')});
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sky=document.querySelector('.sky');
+for(let i=0;i<60;i++){const e=document.createElement('i');e.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${-Math.random()*3}s`;sky.append(e)}
+if(!calm){
+  const c=document.getElementById('snow'),x=c.getContext('2d');
+  const size=()=>{c.width=innerWidth;c.height=innerHeight};size();addEventListener('resize',size);
+  const flakes=Array.from({length:Math.min(140,innerWidth/8)},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,s:Math.random()*3+2,p:Math.random()*6}));
+  (function fall(t){
+    x.clearRect(0,0,c.width,c.height);
+    for(const f of flakes){
+      f.y+=f.s*.22;f.x+=Math.sin(t/900+f.p)*.4;
+      if(f.y>c.height){f.y=-8;f.x=Math.random()*c.width}
+      x.globalAlpha=f.s/6;x.fillStyle='#fff';
+      const u=Math.round(f.s/2)+1;
+      x.fillRect(f.x,f.y,u,u);
+      if(f.s>3.8){x.fillRect(f.x-u,f.y,u*3,u);x.fillRect(f.x,f.y-u,u,u*3)}
+    }
+    requestAnimationFrame(fall);
+  })(0);
+  const seen=new IntersectionObserver(list=>list.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('wait');seen.unobserve(e.target)}}));
+  document.querySelectorAll('.features>div').forEach(d=>{d.classList.add('wait');seen.observe(d)});
+}
+</script>
+</body>
+</html>
