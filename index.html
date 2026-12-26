@@ -23,11 +23,12 @@
     <div class="actions">
       <div class="cta">
         <div id="buddy"><button aria-label="Поговорить с Клодом"><svg viewBox="0 0 12 13" shape-rendering="crispEdges"><path fill="#d8303d" d="M3 1h6v2H3zM5 0h4v1H5z"/><path fill="#fff" d="M9 0h2v2H9zM2 3h8v2H2z"/><path fill="#e8823f" d="M2 5h8v6H2z"/><path class="eyes" fill="#10202c" d="M4 6h1v2H4zM7 6h1v2H7z"/><path fill="#8899aa" d="M3 8h6v4H3z"/><path fill="#9df3da" d="M5 9h2v2H5z"/><path fill="#33414f" d="M1 12h10v1H1z"/><path class="hand" fill="#e8823f" d="M1 10h2v2H1z"/><path class="hand h2" fill="#e8823f" d="M9 10h2v2H9z"/></svg></button><span>Привет! Я Клод.</span></div>
-        <a class="btn" href="https://github.com/Cat1ko/Cat1koLauncher/releases/latest/download/Cat1koLauncher-Setup.exe">⭳ Скачать бесплатно</a>
+        <a class="btn" href="https://github.com/Cat1ko/Cat1koLauncher/releases" id="get">⭳ Скачать бесплатно</a>
       </div>
       <a class="more" href="#gallery">Посмотреть лаунчер</a>
     </div>
-    <div class="meta">Windows · <span id="size"></span><a href="https://github.com/Cat1ko/Cat1koLauncher/releases/latest/download/Cat1koLauncher.exe">Портативная версия</a> · <a href="#install">Как установить</a> · <button type="button" class="lang" id="lang">English</button></div>
+    <div class="meta">Windows · <span id="size"></span><a href="https://github.com/Cat1ko/Cat1koLauncher/releases" id="portable">Портативная версия</a> · <a href="#install">Как установить</a> · <button type="button" class="lang" id="lang">English</button></div>
+    <div class="meta" id="kind"></div>
   </div>
   <div class="w arrows"><button data-d="-1" aria-label="Предыдущий фон">←</button><span id="count">01 / 03</span><button data-d="1" aria-label="Следующий фон">→</button></div>
 </div>
@@ -116,8 +117,22 @@ $('#buddy button').onclick=()=>{if(++clicks%5){talk(lines[n++%lines.length]);ret
 let logo=0;$('.logo').onclick=()=>{if(++logo%5)return;egg('storm');talk('Метель!');wind=5;setTimeout(()=>wind=0,5000)};
 let typed='';addEventListener('keydown',e=>{typed=(typed+e.key.toLowerCase()).slice(-3);if(!['cat','кот','сфе'].includes(typed))return;egg('cat');talk('Котик!');const c=document.createElement('div');c.textContent='🐈';c.style.cssText='position:fixed;bottom:10px;left:0;font-size:56px;z-index:10';document.body.append(c);c.animate([{transform:'translateX(-80px)'},{transform:'translateX(100vw)'}],4000).onfinish=()=>c.remove()});
 
-/* настоящие цифры из GitHub; если не загрузились, блок скрыт */
-fetch('https://api.github.com/repos/Cat1ko/Cat1koLauncher/releases?per_page=100').then(r=>r.ok?r.json():[]).then(l=>{if(!l.length)return;const exe=l[0].assets.find(a=>a.name==='Cat1koLauncher-Setup.exe');if(exe)$('#size').textContent=`${t('Размер')}: ${(exe.size/1048576).toLocaleString(LANG,{maximumFractionDigits:1})} ${t('МБ')} · `;$('#ver').textContent=l[0].tag_name.replace(/^v/,'');$('#rel').textContent=l.length;$('#dl').textContent=l.reduce((s,r)=>s+r.assets.reduce((a,f)=>a+f.download_count,0),0).toLocaleString(LANG);$('#stats').hidden=false}).catch(()=>{});
+/* самая свежая версия с GitHub, будь то релиз или пре-релиз */
+fetch('https://api.github.com/repos/Cat1ko/Cat1koLauncher/releases?per_page=100').then(r=>r.ok?r.json():[]).then(all_=>{
+  const l=all_.filter(r=>!r.draft).sort((a,b)=>new Date(b.published_at)-new Date(a.published_at));
+  if(!l.length)return;
+  const exes=r=>r.assets.filter(a=>/\.exe$/i.test(a.name));
+  const rel=l.find(r=>exes(r).length);
+  if(rel){
+    const setup=exes(rel).find(a=>/setup|install/i.test(a.name)),port=exes(rel).find(a=>a!==setup),main=setup||port;
+    $('#get').href=main.browser_download_url;
+    if(port&&setup)$('#portable').href=port.browser_download_url;else $('#portable').hidden=true,$('#portable').nextSibling.textContent=' ';
+    $('#size').textContent=`${t('Размер')}: ${(main.size/1048576).toLocaleString(LANG,{maximumFractionDigits:1})} ${t('МБ')} · `;
+    $('#kind').textContent=`${t(rel.prerelease?'Пре-релиз':'Релиз')} · ${rel.tag_name}`;
+  }
+  $('#ver').textContent=l[0].tag_name.replace(/^v/,'');$('#rel').textContent=l.length;
+  $('#dl').textContent=l.reduce((s,r)=>s+r.assets.reduce((a,f)=>a+f.download_count,0),0).toLocaleString(LANG);$('#stats').hidden=false;
+}).catch(()=>{});
 </script>
 </body>
 </html>

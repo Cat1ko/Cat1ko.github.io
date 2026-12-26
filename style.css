@@ -70,3 +70,5 @@ header .logo{margin-right:0}
 .fx:hover{transform:rotate(60deg)}
 .fx[aria-pressed=false]{color:#8194a6;border-color:#fff3;background:none;box-shadow:none}
 .lang{background:none;border:0;padding:0;color:#9df3da;font:inherit;cursor:pointer}
+
+#kind{margin-top:4px;color:#ffd66b;font-weight:800}
