@@ -72,3 +72,5 @@ header .logo{margin-right:0}
 .lang{background:none;border:0;padding:0;color:#9df3da;font:inherit;cursor:pointer}
 
 #kind{margin-top:4px;color:#ffd66b;font-weight:800}
+
+[hidden]{display:none!important}

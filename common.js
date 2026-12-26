@@ -30,3 +30,9 @@ fx.onclick=()=>{const on=fx.getAttribute('aria-pressed')!=='true';applyFx(on);sa
 /* язык: ссылка в строке под кнопкой скачивания */
 const lang=document.querySelector('#lang');
 if(lang){lang.textContent=LANG==='en'?'Русский':'English';lang.onclick=()=>{save('lang',LANG==='en'?'ru':'en');location.reload()}}
+
+/* релизы с GitHub; если он не отвечает (лимит запросов, нет сети), берём последние удачные данные */
+const getReleases=async()=>{
+  try{const r=await fetch('https://api.github.com/repos/Cat1ko/Cat1koLauncher/releases?per_page=100',{cache:'no-cache'});if(!r.ok)throw 0;const d=await r.json();save('releases',JSON.stringify(d));return d}
+  catch(e){const d=load('releases');if(d)return JSON.parse(d);throw e}
+};
