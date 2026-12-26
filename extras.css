@@ -1,0 +1,24 @@
+#land{position:fixed;left:0;bottom:0;width:100%;height:300px;z-index:-1;pointer-events:none;opacity:.75}
+.block{position:fixed;width:34px;height:34px;border:0;cursor:pointer;background:linear-gradient(#43d65b 0 10px,#7a5236 10px);box-shadow:inset -5px -5px 0 #0005;animation:hover 5s ease-in-out infinite;z-index:1}
+.block.ice{background:#9fd8ff}.block.gold{background:#ffd23f}
+@keyframes hover{50%{transform:translateY(-22px) rotate(12deg)}}
+@media(max-width:1180px){.block{display:none}}
+.bit{position:fixed;width:8px;height:8px;z-index:9;pointer-events:none}
+.star{position:fixed;top:8%;left:-60px;width:60px;height:3px;background:linear-gradient(90deg,transparent,#fff);z-index:-1;animation:shoot 1.2s linear forwards}
+@keyframes shoot{to{transform:translate(90vw,35vh) rotate(18deg);opacity:0}}
+body.day{background:linear-gradient(#4f9fe0,#1d3b75 60%) fixed #1d3b75}
+body.day .sky i{opacity:0;animation:none}
+.sky b{pointer-events:auto;cursor:pointer}
+#buddy{position:fixed;right:18px;bottom:0;z-index:8;display:flex;align-items:flex-end;gap:8px;transform:translateY(110%);transition:transform .6s cubic-bezier(.3,1.5,.5,1)}
+#buddy.show{transform:none}
+#buddy p{max-width:220px;margin-bottom:56px;padding:10px 14px;background:#fff;color:#0b1330;border:3px solid #05081a;font-size:14px;line-height:1.4}
+#buddy button{background:none;border:0;cursor:pointer;width:72px}
+#buddy svg{display:block;width:72px;animation:hover 2.4s ease-in-out infinite}
+#buddy.dance svg{animation:dance .4s linear infinite}
+@keyframes dance{25%{transform:rotate(-18deg)}75%{transform:rotate(18deg)}}
+.cat{position:fixed;bottom:8px;left:-90px;z-index:9;font-size:56px;animation:run 4s linear forwards}
+@keyframes run{to{left:100%}}
+h2{animation:hover 4s ease-in-out infinite;width:fit-content}.end h2{margin-inline:auto}
+footer{background:#0b1330d9}
+.sky{z-index:auto}.sky b{z-index:2}
+@media(max-width:700px){.sky b{width:32px;height:32px;top:62px;right:5%}}

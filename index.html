@@ -82,6 +82,7 @@ figure img.swap{animation:swap .45s ease-out}
 details[open] p{animation:rise .35s ease-out}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#snow{display:none}}
 </style>
+<link rel="stylesheet" href="extras.css">
 </head>
 <body>
 <canvas id="snow" aria-hidden="true"></canvas>
@@ -102,6 +103,8 @@ details[open] p{animation:rise .35s ease-out}
     <button aria-pressed="true" data-img="home" data-text="Главная: выбираете версию и нажимаете «Играть». Рядом новости и список обновлений.">Главная</button>
     <button aria-pressed="false" data-img="versions" data-text="Версии: релизы и снапшоты с поиском, установка одной кнопкой.">Версии</button>
     <button aria-pressed="false" data-img="mods" data-text="Моды: каталог Modrinth прямо в лаунчере.">Моды</button>
+    <button aria-pressed="false" data-img="packs" data-text="Сборки: свои моды, миры и настройки для каждой.">Сборки</button>
+    <button aria-pressed="false" data-img="settings" data-text="Настройки: язык, память и Java.">Настройки</button>
   </div>
   <figure>
     <img id="shot" src="img/home.webp" width="1113" height="699" alt="Главная: выбираете версию и нажимаете «Играть»">
@@ -147,7 +150,7 @@ details[open] p{animation:rise .35s ease-out}
   <span class="alt"><a href="https://github.com/Cat1ko/Cat1koLauncher/releases">Все версии лаунчера</a></span>
 </div>
 </main>
-<footer class="wrap">Cat1koLauncher не является официальным продуктом Minecraft и не связан с Mojang или Microsoft.</footer>
+<footer class="wrap">Cat1koLauncher не является официальным продуктом Minecraft и не связан с Mojang или Microsoft.<br>Сайт помогал строить Клод, маленький пиксельный помощник. Тут спрятано 4 пасхалки: найдено <b id="eggs">0</b>.</footer>
 <script>
 const shot=document.getElementById('shot'),cap=document.getElementById('cap'),tabs=[...document.querySelectorAll('.tabs button')];
 tabs.forEach(b=>b.onclick=()=>{tabs.forEach(t=>t.setAttribute('aria-pressed',t===b));shot.src=`img/${b.dataset.img}.webp`;shot.alt=cap.textContent=b.dataset.text;shot.classList.remove('swap');void shot.offsetWidth;shot.classList.add('swap')});
@@ -174,5 +177,6 @@ if(!calm){
   document.querySelectorAll('.features>div').forEach(d=>{d.classList.add('wait');seen.observe(d)});
 }
 </script>
+<script src="extras.js"></script>
 </body>
 </html>
