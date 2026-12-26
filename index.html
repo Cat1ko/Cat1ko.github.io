@@ -7,67 +7,14 @@
 <meta name="description" content="Cat1koLauncher: версии Minecraft, моды, сборки и настройки в одном окне. Для Windows.">
 <link rel="icon" href="img/logo.png">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Unbounded:wght@800&display=swap" rel="stylesheet">
-<style>
-*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:20px}
-body{background:#070d14;color:#eef4fb;font:400 16px/1.6 Manrope,system-ui,sans-serif;overflow-x:hidden}
-a{color:#9df3da;text-decoration:none}
-.w{width:min(1400px,100% - 48px);margin-inline:auto}
-h1,h2,.num,.logo{font-family:Unbounded,Manrope,sans-serif;line-height:1.1}
-#snow{position:fixed;inset:0;pointer-events:none;z-index:9}
-.hero{position:relative;min-height:max(100vh,720px);display:flex;flex-direction:column;overflow:hidden}
-#scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 50%;image-rendering:pixelated;transition:opacity .4s}
-.shade{position:absolute;inset:0;background:linear-gradient(90deg,#070d14f2,#070d1499 40%,transparent 70%),linear-gradient(transparent 70%,#070d14)}
-.hero>*:not(#scene,.shade){position:relative}
-header{display:flex;align-items:center;gap:28px;padding-block:18px;border-bottom:1px solid #fff2;flex-wrap:wrap}
-.logo{display:flex;gap:12px;align-items:center;text-transform:uppercase;color:#fff;margin-right:auto;cursor:pointer}
-.logo img{width:34px;image-rendering:pixelated}
-header nav{display:flex;gap:28px;flex-wrap:wrap}header nav a{color:#fff;font-weight:800;font-size:14px}header nav a:hover{color:#9df3da}
-.lights{display:flex;justify-content:space-between;height:22px;border-top:2px solid #243645;margin-top:4px}
-.lights i{width:8px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 12px 3px var(--c);animation:blink 2s infinite}
-@keyframes blink{50%{opacity:.35}}
-.copy{margin-block:auto;padding-block:40px}
-.kicker{display:flex;gap:14px;align-items:center;color:#9df3da;font-weight:800;font-size:13px;letter-spacing:.15em}
-.kicker::before{content:"";width:36px;height:2px;background:currentColor}
-h1{font-size:clamp(46px,8.5vw,128px);text-transform:uppercase;margin-block:16px}
-h1 span{display:block;width:fit-content;background:linear-gradient(90deg,#c4efff,#7ee6c8);-webkit-background-clip:text;background-clip:text;color:transparent}
-.copy p{font-size:21px;max-width:520px}
-.actions{display:flex;gap:24px;margin-top:80px;align-items:center;flex-wrap:wrap}
-.cta{position:relative}
-.btn{display:inline-block;background:#9df3da;color:#06201a;font-weight:800;padding:18px 34px;border-radius:12px;transition:transform .2s,box-shadow .2s}
-.btn:hover{transform:translateY(-3px);box-shadow:0 12px 40px #9df3da55}
-.more{font-weight:800;color:#fff}
-.meta{margin-top:16px;font-size:14px;color:#b9c8d6}
-#buddy{position:absolute;left:14px;bottom:100%;display:flex;gap:10px;align-items:center;white-space:nowrap}
-#buddy button{background:none;border:0;width:52px;cursor:pointer;line-height:0;animation:bob 3s ease-in-out infinite}
-#buddy span{background:#eef8ff;color:#10202c;font-size:13px;font-weight:800;padding:5px 12px;border-radius:8px;transition:opacity .4s}
-#buddy span.off{opacity:0}
-@keyframes bob{50%{transform:translateY(-4px)}}
-.arrows{display:flex;justify-content:flex-end;align-items:center;gap:16px;font-weight:800;padding-bottom:30px}
-.arrows button{width:44px;height:44px;border-radius:50%;background:#0007;border:1px solid #fff3;color:#fff;cursor:pointer;font-size:18px}
-.stats{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;padding-block:30px;border-block:1px solid #fff2;color:#b9c8d6;font-size:14px}
-.num{display:block;font-size:34px;color:#fff}
-section{padding-top:90px}h2{font-size:clamp(26px,4vw,44px);text-transform:uppercase;margin-bottom:30px}
-.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
-.tabs button{font:800 14px Manrope,sans-serif;color:#fff;background:#111d29;border:1px solid #fff2;border-radius:10px;padding:11px 20px;cursor:pointer}
-.tabs button[aria-pressed=true]{background:#9df3da;color:#06201a}
-#shot{display:block;width:100%;max-width:1100px;margin:auto;border-radius:16px;border:1px solid #fff3;box-shadow:0 30px 90px #2ac3a033}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
-.grid div,details{background:linear-gradient(160deg,#122030,#0b131d);border:1px solid #fff1;border-radius:14px;padding:22px;transition:transform .25s,border-color .25s}
-.grid div:hover{transform:translateY(-5px);border-color:#9df3da88}
-.grid b{display:block;font-size:18px}.grid div,details p{color:#b9c8d6}.grid b,summary{color:#fff}
-details{margin-bottom:10px}summary{cursor:pointer;font-weight:800}
-footer{text-align:center;color:#8194a6;font-size:13px;padding-block:70px 30px}
-:focus-visible{outline:3px solid #ffd23f;outline-offset:3px}
-@media(max-width:700px){.shade{background:linear-gradient(#070d1466,#070d14cc 60%,#070d14)}header nav{gap:16px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#snow{display:none}}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <canvas id="snow"></canvas>
 <div class="hero">
   <canvas id="scene" width="480" height="270" aria-hidden="true"></canvas><div class="shade"></div>
   <header class="w"><a class="logo"><img src="img/logo.png" alt="">Cat1koLauncher</a>
-    <nav><a href="#gallery">Галерея</a><a href="#features">Функции</a><a href="#install">Установка</a><a href="#faq">Вопросы</a><a href="https://github.com/Cat1ko/Cat1koLauncher/releases">Обновления</a></nav></header>
+    <nav><a href="#gallery">Галерея</a><a href="#features">Функции</a><a href="#install">Установка</a><a href="#faq">Вопросы</a><a href="updates.html">Обновления</a><a class="tg" href="https://t.me/cat1k0" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 3 2 11l6 2.2L18 7l-7.5 7.8V21l3.3-3.8 4.7 3.5z"/></svg> Telegram</a></nav></header>
   <div class="lights"></div>
   <div class="w copy">
     <div class="kicker">ЛАУНЧЕР MINECRAFT JAVA EDITION</div>
@@ -75,12 +22,12 @@ footer{text-align:center;color:#8194a6;font-size:13px;padding-block:70px 30px}
     <p>Версии, моды и сборки в одном окне. Выбирай, нажимай «Играть» и заходи в свой мир.</p>
     <div class="actions">
       <div class="cta">
-        <div id="buddy"><button aria-label="Поговорить с Клодом"><svg viewBox="0 0 12 13" shape-rendering="crispEdges"><path fill="#d8303d" d="M3 1h6v2H3zM5 0h4v1H5z"/><path fill="#fff" d="M9 0h2v2H9zM2 3h8v2H2z"/><path fill="#e8823f" d="M2 5h8v6H2zM0 7h2v2H0zM10 7h2v2h-2z"/><path fill="#10202c" d="M4 6h1v2H4zM7 6h1v2H7z"/><path fill="#33414f" d="M3 9h6v3H3z"/><path fill="#9df3da" d="M5 10h2v1H5z"/><path fill="#b85a24" d="M2 12h2v1H2zM8 12h2v1H8z"/></svg></button><span>Привет! Я Клод.</span></div>
+        <div id="buddy"><button aria-label="Поговорить с Клодом"><svg viewBox="0 0 12 13" shape-rendering="crispEdges"><path fill="#d8303d" d="M3 1h6v2H3zM5 0h4v1H5z"/><path fill="#fff" d="M9 0h2v2H9zM2 3h8v2H2z"/><path fill="#e8823f" d="M2 5h8v6H2z"/><path class="eyes" fill="#10202c" d="M4 6h1v2H4zM7 6h1v2H7z"/><path fill="#8899aa" d="M3 8h6v4H3z"/><path fill="#9df3da" d="M5 9h2v2H5z"/><path fill="#33414f" d="M1 12h10v1H1z"/><path class="hand" fill="#e8823f" d="M1 10h2v2H1z"/><path class="hand h2" fill="#e8823f" d="M9 10h2v2H9z"/></svg></button><span>Привет! Я Клод.</span></div>
         <a class="btn" href="https://github.com/Cat1ko/Cat1koLauncher/releases/latest/download/Cat1koLauncher-Setup.exe">⭳ Скачать бесплатно</a>
       </div>
       <a class="more" href="#gallery">Посмотреть лаунчер</a>
     </div>
-    <div class="meta">Windows · <a href="https://github.com/Cat1ko/Cat1koLauncher/releases/latest/download/Cat1koLauncher.exe">Портативная версия</a> · <a href="#install">Как установить</a></div>
+    <div class="meta">Windows · <span id="size"></span><a href="https://github.com/Cat1ko/Cat1koLauncher/releases/latest/download/Cat1koLauncher.exe">Портативная версия</a> · <a href="#install">Как установить</a> · <button type="button" class="lang" id="lang">English</button></div>
   </div>
   <div class="w arrows"><button data-d="-1" aria-label="Предыдущий фон">←</button><span id="count">01 / 03</span><button data-d="1" aria-label="Следующий фон">→</button></div>
 </div>
@@ -99,43 +46,65 @@ footer{text-align:center;color:#8194a6;font-size:13px;padding-block:70px 30px}
   <section id="install"><h2>Установка</h2><div class="grid"><div><b>1. Скачай</b>Запусти установщик.</div><div><b>2. Войди</b>Добавь аккаунт: Microsoft или офлайн.</div><div><b>3. Играй</b>Выбери версию и нажми «Играть».</div></div></section>
   <section id="faq"><h2>Вопросы</h2>
     <details><summary>Windows пишет, что защитила компьютер</summary><p>У лаунчера нет платной цифровой подписи. Если файл скачан отсюда, нажми «Подробнее», затем «Выполнить в любом случае».</p></details>
+    <details><summary>Есть ли версия для macOS?</summary><p>Скоро будет. Пока только Windows.</p></details>
     <details><summary>Это бесплатно?</summary><p>Лаунчер бесплатный. Для лицензионных серверов нужна купленная Minecraft Java Edition.</p></details></section>
 </main>
 <footer class="w">Не является официальным продуктом Minecraft и не связан с Mojang или Microsoft.<br>Сайт помогал строить Клод. Спрятано 3 пасхалки, найдено <b id="eggs">0</b>.</footer>
+<div class="soon"><svg width="18" height="18" viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path fill="#4fbf5a" d="M5 0h2v1H5z"/><path fill="#8a5a3a" d="M4 1h1v2H4z"/><path fill="#e0525a" d="M2 2h2v1h1V2h2v1h1v4H7v1H6v1H5V8H4v1H3V8H2V7H1V3h1z"/></svg> <span>Скоро на macOS</span></div>
+<script src="common.js"></script>
 <script>
-const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-for(let i=0;i<50;i++){const e=document.createElement('i');e.style.cssText=`--c:${['#ff6b6b','#ffd66b','#6be3c0','#7cc4ff'][i%4]};margin-top:${[0,4,7,4][i%4]}px;animation-delay:${i%5*.3}s`;$('.lights').append(e)}
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
 
-/* три пиксельные зимние сцены */
-const sc=$('#scene'),g=sc.getContext('2d');let slide=0;
-const R=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x|0,y|0,w,h)};
-const tree=(x,y,s)=>{R(x-s,y,s*2,s*3,'#2b1c14');for(let i=0;i<5;i++){const w=s*(14-i*2.4),t=y-s*3-i*s*3;R(x-w/2,t,w,s*3,'#0d3330');R(x-w/2,t,w,s,'#b9d3e8')}};
-function draw(t=0){
-  const sky=g.createLinearGradient(0,0,0,200),col=[['#050b18','#1c3050'],['#04141a','#12424a'],['#170d2b','#5b3355']][slide];
-  sky.addColorStop(0,col[0]);sky.addColorStop(1,col[1]);R(0,0,480,270,sky);
-  for(let i=0;i<70;i++)if(Math.sin(t/600+i)>-.6)R(i*97%480,i*53%130,1,1,'#dfeaff');
-  if(slide==1)for(let x=0;x<480;x+=4)for(let k=0;k<2;k++)R(x,30+k*25+Math.sin(x/50+t/1500+k*2)*16,4,28,k?'#4ab7ff22':'#5dffb833');
-  R(366,38,22,22,slide==2?'#ffc46b':'#f3efd2');
-  for(const[base,amp,c]of[[150,34,'#1b2c47'],[185,22,'#132238']])for(let x=0;x<480;x+=4){const y=base+Math.round((Math.sin(x/61+amp)+Math.sin(x/23)*.4)*amp/4)*4;R(x,y,4,270-y,c);R(x,y,4,3,'#8ea9c9')}
-  for(let i=0;i<22;i++)tree(i*23+(i%3)*4,204+(i%4)*3,1);
-  R(0,214,480,56,'#c3d6e8');for(let y=214;y<270;y+=4)R(300-(y-214)*1.7,y,20+(y-214)*1.3,4,'#8298b0');
-  R(318,176,66,44,'#4b3226');for(let i=0;i<6;i++)R(312+i*6,172-i*5,78-i*12,5,'#e8f2fb');
-  const glow=Math.sin(t/300)>-.7?'#ffc85c':'#e8ab40';R(326,188,13,13,glow);R(364,188,13,13,glow);R(345,196,13,24,'#23140d');
-  R(318,220,70,5,'#ffc85c33');
-  for(let k=0;k<4;k++){const a=(t/1100+k)%4;R(372+a*5,148-a*12,5+a*2,5+a*2,`rgba(200,215,235,${.4-a/11})`)}
-  tree(428,236,3);tree(462,218,2);tree(262,222,2);
+/* пиксельные зимние пейзажи: неподвижное рисуется один раз, поверх идёт анимация */
+const sc=$('#scene'),g=sc.getContext('2d'),W=640,H=360;sc.width=W;sc.height=H;let slide=0;const cache=[];
+const R=(c,x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(Math.round(x),Math.round(y),w,h)};
+const rnd=i=>{const v=Math.sin(i*127.1)*43758.5;return v-Math.floor(v)};
+const themes=[
+ {sky:['#040a1c','#123057','#3d6a8f'],m:['#46709f','#152c4a'],aur:'93,255,184',moon:'#f6f1d0'},
+ {sky:['#0d0a2a','#3a2562','#b4607a'],m:['#7d5c9e','#2e2350'],aur:'190,120,255',moon:'#ffe3c0'},
+ {sky:['#03141c','#0a3b47','#2f8a86'],m:['#35808a','#0f333d'],aur:'80,200,255',moon:'#e8fbff'}];
+function pine(c,x,y,h,dark,snow){R(c,x-1,y-3,3,5,'#1d140f');for(let i=0;i<h;i+=2){const w=Math.max(1,(h-i)*.5*(.65+(i%8)/16));R(c,x-w,y-3-i,w*2+1,2,dark);if(i%8==6)R(c,x-w,y-3-i,w*1.3,1,snow)}}
+function peaks(c,base,list,col){for(const[px,ph]of list)for(let y=0;y<ph;y+=2){const w=y*1.35+rnd(px+y)*7,top=base-ph+y;R(c,px-w,top,w*2,2,col);R(c,px,top,w,2,'#00000030');if(y<ph*.32){const s=w*(.9-y/ph)+rnd(y+px)*6;R(c,px-s,top,s*1.7,2,'#dce9f7')}}R(c,0,base,W,H-base,col)}
+function paint(i){
+  const t=themes[i],a=document.createElement('canvas'),b=document.createElement('canvas');a.width=b.width=W;a.height=b.height=H;
+  const c=a.getContext('2d'),f=b.getContext('2d');
+  const s=c.createLinearGradient(0,0,0,240);t.sky.forEach((v,k)=>s.addColorStop(k/2,v));R(c,0,0,W,H,s);
+  const halo=c.createRadialGradient(500,70,10,500,70,90);halo.addColorStop(0,t.moon+'55');halo.addColorStop(1,t.moon+'00');R(c,400,0,200,180,halo);
+  for(let y=-22;y<=22;y+=2){const w=Math.sqrt(484-y*y);R(c,500-w,70+y,w*2,2,t.moon)}
+  [[492,62,7],[507,76,5],[494,82,3]].forEach(([x,y,r])=>R(c,x,y,r,r,'#00000018'));
+  peaks(f,232,[[60,95],[210,130],[390,82],[540,140],[650,90]],t.m[0]);
+  const fog=f.createLinearGradient(0,170,0,240);fog.addColorStop(0,'#a9c6e000');fog.addColorStop(1,'#a9c6e055');R(f,0,170,W,70,fog);
+  for(let k=0;k<150;k++)pine(f,k*4.4,240+rnd(k)*6,14+rnd(k+9)*18,t.m[1],'#9fb8d455');
+  R(f,0,246,W,114,'#bcd3ea');
+  for(let y=264;y<330;y+=2){const d=(y-297)/33,w=190*Math.sqrt(1-d*d);R(f,230-w,y,w*2,2,t.sky[1]);if(y%8==0)R(f,230-w*rnd(y),y,w*rnd(y+1),1,'#ffffff55')}
+  for(let k=0;k<30;k++)R(f,500-(k%2)*4-k*2,296+k*2.2,8+k,2,'#8fa9c6');
+  R(f,452,246,100,52,'#5a3b2a');for(let y=252;y<298;y+=8)R(f,452,y,100,1,'#3c261b');
+  for(let y=0;y<32;y+=4){R(f,492-y*2.1,214+y,20+y*4.2,4,'#eef6ff');R(f,492-y*2.1,218+y,20+y*4.2,1,'#a9c0da')}
+  R(f,530,212,10,18,'#4a3328');R(f,528,208,14,5,'#eef6ff');R(f,493,266,20,32,'#24150e');R(f,508,282,2,2,'#ffd23f');
+  for(const x of[462,524]){R(f,x-2,258,22,22,'#2a1a10')}
+  R(f,576,262,3,40,'#2b2b35');R(f,571,254,13,10,'#2b2b35');
+  [[30,330,74],[75,312,52],[395,292,44],[428,306,62],[600,322,86],[634,300,56],[5,296,40],[350,268,26],[570,272,30]].forEach(([x,y,h])=>pine(f,x,y,h,'#0c2b2c','#e4f1ff'));
+  for(let k=0;k<260;k++)R(f,rnd(k)*W,250+rnd(k+3)*108,2,1,k%2?'#ffffff':'#93add0');
+  return[a,b];
 }
-let last=0;(function loop(t){if(t-last>80){draw(t);last=t}if(!calm)requestAnimationFrame(loop)})(100);
+function draw(t=0){
+  const th=themes[slide],[a,b]=cache[slide]||=paint(slide);
+  g.drawImage(a,0,0);
+  for(let i=0;i<110;i++){const v=.5+.5*Math.sin(t/700+i*3);R(g,rnd(i)*W,rnd(i+5)*150,i%9?1:2,i%9?1:2,`rgba(225,236,255,${v})`)}
+  for(let x=0;x<W;x+=4)for(let k=0;k<2;k++){const y=36+k*34+Math.sin(x/70+t/1800+k*2)*20+Math.sin(x/23-t/900)*6,h=34+Math.sin(x/31+k+t/1300)*16;
+    for(let j=0;j<4;j++)R(g,x,y+j*h/4,4,Math.ceil(h/4),`rgba(${th.aur},${[.04,.09,.15,.22][j]*(k?.7:1)})`)}
+  g.drawImage(b,0,0);
+  const fl=.85+.15*Math.sin(t/230);
+  for(const[x,y,r]of[[472,269,34],[534,269,34],[577,259,30]]){const gl=g.createRadialGradient(x,y,2,x,y,r);gl.addColorStop(0,`rgba(255,190,80,${.5*fl})`);gl.addColorStop(1,'rgba(255,190,80,0)');R(g,x-r,y-r,r*2,r*2,gl)}
+  for(const x of[462,524]){R(g,x,260,18,18,'#ffc85c');R(g,x+8,260,2,18,'#2a1a10');R(g,x,268,18,2,'#2a1a10')}
+  R(g,573,256,9,7,'#ffd87a');
+  for(let k=0;k<6;k++){const p=(t/1400+k)%6;R(g,533+p*7+Math.sin(p*2)*3,204-p*16,5+p*2,5+p*2,`rgba(215,226,245,${.4-p/16})`)}
+}
+let last=0;(function loop(t){if(t-last>70){draw(t);last=t}if(!calm)requestAnimationFrame(loop)})(100);
 all('.arrows button').forEach(b=>b.onclick=()=>{slide=(slide+ +b.dataset.d+3)%3;$('#count').textContent=`0${slide+1} / 03`;draw(performance.now())});
 
 /* галерея */
 all('.tabs button').forEach(b=>b.onclick=()=>{all('.tabs button').forEach(t=>t.setAttribute('aria-pressed',t===b));const s=$('#shot');s.src=`img/${b.dataset.i}.webp`;s.alt=`Экран «${b.textContent}»`;s.animate([{opacity:0,transform:'scale(.97)'},{opacity:1}],400)});
-
-/* снег */
-const sn=$('#snow'),x=sn.getContext('2d');const size=()=>{sn.width=innerWidth;sn.height=innerHeight};size();addEventListener('resize',size);
-const fl=Array.from({length:130},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2+.6}));
-let wind=0;
-if(!calm)(function fall(){x.clearRect(0,0,sn.width,sn.height);x.fillStyle='#ffffffb0';for(const f of fl){f.y+=f.r*(wind?4:.4);f.x+=Math.sin(f.y/60)*.3+wind;if(f.y>sn.height){f.y=-5;f.x=Math.random()*sn.width}if(f.x>sn.width)f.x=0;x.beginPath();x.arc(f.x,f.y,f.r,0,7);x.fill()}requestAnimationFrame(fall)})();
 
 /* Клод и пасхалки */
 const say=$('#buddy span');let hide,n=0,clicks=0;const found=new Set();
@@ -148,7 +117,7 @@ let logo=0;$('.logo').onclick=()=>{if(++logo%5)return;egg('storm');talk('Мет�
 let typed='';addEventListener('keydown',e=>{typed=(typed+e.key.toLowerCase()).slice(-3);if(!['cat','кот','сфе'].includes(typed))return;egg('cat');talk('Котик!');const c=document.createElement('div');c.textContent='🐈';c.style.cssText='position:fixed;bottom:10px;left:0;font-size:56px;z-index:10';document.body.append(c);c.animate([{transform:'translateX(-80px)'},{transform:'translateX(100vw)'}],4000).onfinish=()=>c.remove()});
 
 /* настоящие цифры из GitHub; если не загрузились, блок скрыт */
-fetch('https://api.github.com/repos/Cat1ko/Cat1koLauncher/releases?per_page=100').then(r=>r.ok?r.json():[]).then(l=>{if(!l.length)return;$('#ver').textContent=l[0].tag_name.replace(/^v/,'');$('#rel').textContent=l.length;$('#dl').textContent=l.reduce((s,r)=>s+r.assets.reduce((a,f)=>a+f.download_count,0),0).toLocaleString('ru');$('#stats').hidden=false}).catch(()=>{});
+fetch('https://api.github.com/repos/Cat1ko/Cat1koLauncher/releases?per_page=100').then(r=>r.ok?r.json():[]).then(l=>{if(!l.length)return;const exe=l[0].assets.find(a=>a.name==='Cat1koLauncher-Setup.exe');if(exe)$('#size').textContent=`${t('Размер')}: ${(exe.size/1048576).toLocaleString(LANG,{maximumFractionDigits:1})} ${t('МБ')} · `;$('#ver').textContent=l[0].tag_name.replace(/^v/,'');$('#rel').textContent=l.length;$('#dl').textContent=l.reduce((s,r)=>s+r.assets.reduce((a,f)=>a+f.download_count,0),0).toLocaleString(LANG);$('#stats').hidden=false}).catch(()=>{});
 </script>
 </body>
 </html>

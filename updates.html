@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Обновления — Cat1koLauncher</title>
+<meta name="description" content="Cat1koLauncher: версии Minecraft, моды, сборки и настройки в одном окне. Для Windows.">
+<link rel="icon" href="img/logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Unbounded:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="snow"></canvas>
+  <header class="w"><a class="logo" href="index.html"><img src="img/logo.png" alt="">Cat1koLauncher</a>
+    <nav><a href="index.html#gallery">Галерея</a><a href="index.html#features">Функции</a><a href="index.html#install">Установка</a><a href="index.html#faq">Вопросы</a><a href="updates.html">Обновления</a><a class="tg" href="https://t.me/cat1k0" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 3 2 11l6 2.2L18 7l-7.5 7.8V21l3.3-3.8 4.7 3.5z"/></svg> Telegram</a></nav></header>
+<div class="lights"></div>
+<main class="w">
+  <div class="sub"><a href="index.html">← На главную</a><h1>Обновления</h1><p>Лаунчер сам предложит новую версию при запуске.</p><button type="button" class="lang" id="lang">English</button></div>
+  <p id="msg">Загружаем данные с GitHub…</p>
+  <div id="data" hidden>
+    <div class="stats"><div><b class="num" id="ver"></b>Версия лаунчера</div><div><b class="num" id="dl"></b>Скачиваний</div><div><b class="num" id="rel"></b>Релизов</div><a href="https://github.com/Cat1ko/Cat1koLauncher/releases">GitHub Releases</a></div>
+    <section><h2>Загрузки по версиям</h2><div id="bars"></div></section>
+    <section><h2>История версий</h2><div id="history"></div></section>
+  </div>
+</main>
+<footer class="w">Не является официальным продуктом Minecraft и не связан с Mojang или Microsoft.</footer>
+<div class="soon"><svg width="18" height="18" viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path fill="#4fbf5a" d="M5 0h2v1H5z"/><path fill="#8a5a3a" d="M4 1h1v2H4z"/><path fill="#e0525a" d="M2 2h2v1h1V2h2v1h1v4H7v1H6v1H5V8H4v1H3V8H2V7H1V3h1z"/></svg> <span>Скоро на macOS</span></div>
+<script src="common.js"></script>
+<script>
+const $=s=>document.querySelector(s),URL_='https://github.com/Cat1ko/Cat1koLauncher/releases';
+const el=(tag,text,parent)=>{const e=document.createElement(tag);e.textContent=text;parent.append(e);return e};
+fetch('https://api.github.com/repos/Cat1ko/Cat1koLauncher/releases?per_page=100').then(r=>{if(!r.ok)throw 0;return r.json()}).then(list=>{
+  if(!list.length){$('#msg').textContent='Релизов пока нет.';return}
+  const count=r=>r.assets.reduce((s,a)=>s+a.download_count,0),max=Math.max(1,...list.map(count));
+  $('#ver').textContent=list[0].tag_name.replace(/^v/,'');$('#rel').textContent=list.length;
+  $('#dl').textContent=list.reduce((s,r)=>s+count(r),0).toLocaleString(LANG);
+  for(const r of list){
+    const row=el('div','',$('#bars'));row.className='bar';el('b',r.tag_name,row);el('i','',el('div','',row)).style.width=Math.max(1,count(r)/max*100)+'%';el('span',count(r).toLocaleString(LANG),row);
+    const a=el('article','',$('#history'));el('small',`${r.tag_name} · ${new Date(r.published_at).toLocaleDateString(LANG)}`,a);el('h3',r.name||r.tag_name,a);
+    if(r.body)el('p',r.body,a);const link=el('a','Открыть на GitHub ↗',a);link.href=r.html_url;
+  }
+  $('#data').hidden=false;$('#msg').hidden=true;
+}).catch(()=>{$('#msg').innerHTML=`Не удалось загрузить данные. <a href="${URL_}">Посмотреть релизы на GitHub</a>`});
+</script>
+</body>
+</html>
